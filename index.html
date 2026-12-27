@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="it"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#103936"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EdilScan">
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><link rel="manifest" href="app.webmanifest">
+<title>EdilScan · Gemini</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head><body>
+<header><div class="wrap"><div class="brand"><img src="icon.png" width="38" height="38" alt="">EdilScan</div><span class="tag"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 0C11 8 8 11 0 12c8 1 11 4 12 12 1-8 4-11 12-12C16 11 13 8 12 0Z"/></svg>Gemini 3.6 Flash</span></div></header>
+<main class="wrap">
+<dialog id="cam" aria-labelledby="cameraTitle"><div class="line"><h2 id="cameraTitle">Fotocamera</h2><button class="light" id="exit">Chiudi</button></div>
+<video id="live" autoplay muted playsinline></video>
+<p id="camMsg" role="status"></p><button id="capture">Scatta foto</button>
+<button id="native" class="text">Usa la fotocamera di sistema</button></dialog>
+<div class="line"><h1>Ispezione fotografica</h1><button class="light" id="reset" hidden>Nuova ispezione</button></div>
+<p class="intro">Fotografa la superficie, verifica i difetti segnalati e salva il report Excel.</p>
+<div class="grid">
+<section class="photos">
+<div class="line"><h2>Foto da analizzare</h2><span id="counter">0 foto</span></div>
+<div class="drop" id="drop">
+<div id="empty">
+<svg class="house" viewBox="0 0 210 123" fill="none" stroke="#14685e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" aria-hidden="true">
+<path fill="#d2eae1" stroke="none" d="M31 105V60L82 26l49 33v46Z"/><path d="M16 106h179M43 105V57l44-30 43 29v49m-96-45 53-37 52 37M61 104V77h18v27M91 77h19v16H91ZM76 49h17v14H76ZM110 38V21h12v27"/><path stroke-width="2" d="M28 105V87m-8 4 8 5 7-8m113-55h18m-9-9v18"/>
+<circle cx="139" cy="73" r="26" fill="#f3fcfa" stroke-width="4"/><path stroke="#db7841" stroke-width="3" d="m140 53-5 13 9 2-12 11 6 4-5 9m7-19 9 6 3-3"/><path stroke-width="9" d="m159 92 19 18"/></svg>
+<strong>Inizia dalle foto</strong><small>Usa la fotocamera o seleziona più immagini.</small></div>
+<div id="thumbs" hidden></div>
+<div class="actions">
+<button id="shoot"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg>Scatta</button>
+<button id="choose" class="light"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 17 6-7 6 7 3-3 3 3"/><circle cx="16" cy="9" r="1"/></svg>Scegli foto</button>
+</div>
+<button id="dirbtn" class="text">Seleziona cartella</button>
+<input hidden id="camera" type="file" accept="image/*" capture="environment">
+<input hidden id="gallery" type="file" accept="image/*" multiple>
+<input hidden id="folder" type="file" webkitdirectory multiple>
+</div>
+<small id="selection">Per distinguere le crepe sottili, aggiungi anche una foto ravvicinata.</small>
+</section>
+<section class="settings">
+<h2>Analisi con Gemini</h2>
+<div class="line"><label for="key">Chiave API Gemini</label><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Ottieni chiave</a></div>
+<input id="key" type="password" placeholder="Incolla la chiave qui" autocomplete="off" autocapitalize="off" spellcheck="false">
+<small>La chiave viene cancellata dal campo all’avvio e non viene salvata dall’app.</small>
+<label for="surface">Superficie</label>
+<select id="surface"><option>Riconoscimento automatico</option><option>Parete interna</option><option>Mattoni a vista</option><option>Calcestruzzo</option><option>Facciata intonacata</option><option>Copertura</option></select>
+<p class="info" id="privacy">Le foto ridimensionate vengono inviate a Google per l’analisi. Ogni foto comporta una richiesta API, che può avere un costo.</p>
+<button id="run">Analizza con Gemini</button><button id="stop" class="light" hidden>Ferma dopo la foto corrente</button>
+<progress id="progress" hidden></progress><div id="status" role="status"></div>
+</section>
+</div>
+<section id="results" hidden>
+<div class="line"><h2>Risultati</h2><button class="light" id="excel">Prepara Excel</button></div>
+<div id="exports" hidden><button id="share">Condividi Excel</button> <a id="download" download="EdilScan-Gemini.xlsx">Scarica Excel</a></div>
+<small id="bookstatus" role="status"></small><div id="list"></div></section>
+<details><summary>Come leggere il report</summary><p>Solo Gemini interpreta le foto. I riquadri sono approssimativi e non misurano il danno. L’Excel riporta una foto per ogni rilievo e un indice di tutti i file elaborati. Se Gemini non localizza il difetto, compare la foto senza riquadro.</p>
+<p>Resta in questa schermata fino al termine. Foto e risultati sono temporanei. Salva il report prima di chiudere. Su iPhone, per conservare il file scegli Condividi Excel e poi Salva su File.</p></details>
+<footer>Le ipotesi visive richiedono un riscontro sul posto. L’assenza di segnalazioni non esclude danni. Per la sicurezza strutturale consulta un tecnico qualificato.</footer>
+</main></body></html>
